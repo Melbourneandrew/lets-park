@@ -1,0 +1,162 @@
+<template>
+  <div class="landing">
+    <div class="header-row">
+      <h1 class="title">Let's Park Here</h1>
+      <div class="time-widget">
+        <div class="time-widget-title">Time Remaining</div>
+        <div class="time-widget-body">00:00</div>
+      </div>
+    </div>
+    <div class="location-search">
+      <input
+        v-model="searchbar"
+        class="searchbar"
+        placeholder="Search Locations"
+      />
+      <div
+        v-for="(property, index) in properties"
+        v-if="!showLoading"
+      >
+        <Property
+          :property="property"
+          :direction="index % 2 == 0 ? 'LEFT' : 'RIGHT'"
+        />
+      </div>
+      <div v-else>
+        <Loader style="max-width: 100px"></Loader>
+      </div>
+      <p v-if="!showLoading && properties.length == 0">
+        Something went wrong. Try reloading
+      </p>
+      <button
+        @click="fetchMoreProperties"
+        v-if="
+          !showLoading &&
+          properties.length != 0 &&
+          !showLoadingMore
+        "
+        class="load-more-btn"
+      >
+        Load more properties
+      </button>
+      <Loader v-if="showLoadingMore"></Loader>
+      <!-- spacer for scrolling at the bottom of the list -->
+      <div style="height: 150px"></div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, watch } from "vue";
+import { searchProperties } from "@/interfaces/PropertyInterface";
+import Property from "@/components/Property.vue";
+import Loader from "@/components/Loader.vue";
+
+const properties = ref([]);
+const showLoading = ref(false);
+const searchbar = ref("");
+var timer;
+watch(searchbar, () => {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    await fetchProperties(searchbar.value);
+  }, 1500);
+});
+
+async function fetchProperties(searchTerm) {
+  showLoading.value = true;
+  const propertiesRes = await searchProperties(searchTerm);
+  showLoading.value = false;
+  properties.value = propertiesRes.data.results;
+}
+let batches = 1;
+const showLoadingMore = ref(false);
+async function fetchMoreProperties() {
+  batches += 1;
+  showLoadingMore.value = true;
+  const morePropertiesRes = await searchProperties(
+    searchbar.value,
+    batches
+  );
+  showLoadingMore.value = false;
+  //concatinate arrays without new delceration
+  properties.value.push.apply(
+    properties.value,
+    morePropertiesRes.data.results
+  );
+}
+
+fetchProperties("");
+</script>
+<style scoped>
+.landing {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: fit-content;
+}
+.header-row {
+  display: flex;
+  padding: 10px;
+  width: 100%;
+}
+.title {
+  width: fit-content;
+  color: #f93232;
+  font-weight: 800;
+  font-size: 55px;
+  padding-left: 15px;
+  line-height: 110%;
+  flex: 1;
+  margin: 0;
+}
+.time-widget {
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  margin-block: auto;
+}
+.time-widget-title {
+  font-size: 18px;
+}
+.time-widget-body {
+  font-weight: 700;
+  font-size: 48px;
+}
+.location-search {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  background-color: #faf9f6;
+}
+.searchbar {
+  width: 90%;
+  height: 50px;
+  background-color: #edeef1 !important;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  /* background-image: url("/search.svg");
+    background-repeat: no-repeat; */
+  text-indent: 20px;
+}
+.searchbar:focus {
+  outline-color: #f93232;
+}
+.load-more-btn {
+  background-color: #f93232;
+  color: white;
+  border-radius: 10px;
+  border-width: 0px;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 25px;
+}
+</style>
