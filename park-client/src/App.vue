@@ -7,27 +7,33 @@
 <script setup>
 import { watch, computed } from "vue";
 import { useStore } from "vuex";
-
 import ErrorDisplay from "@/components/Error.vue";
 const store = useStore();
 
 const showErrorMessage = computed(() => store.state.errorMsg);
+
 </script>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap");
 * {
   font-family: "Montserrat", sans-serif;
   color: #2b2e3c;
 }
+html {
+  background-color: #faf9f6;
+}
 body {
   padding: 0px;
   margin: 0px;
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
 }
 #app {
-  width: 100vw;
-  height: 100vh;
-  max-width: 100%; /* added */
-  background-color: #faf9f6;
+  width: 100%;
+  height: 100%;
 }
 .r-view {
   display: block;

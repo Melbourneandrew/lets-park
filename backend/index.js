@@ -27,23 +27,28 @@ mongoose.connect(
 const app = express();
 
 var corsOptions = {
-  origin: ["http://127.0.0.1:5173", "http://localhost:5173"],
+  origin: [
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    "http://192.168.10.25:5173",
+  ],
   optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
   credentials: true,
 };
 app.use(cors(corsOptions));
+// app.use(cors())
 app.use(bodyParser.json());
 app.use(cookieParser());
 
 app.get("/", (req, res) => res.json({ lets: "park" }));
 
 const controllers = require("./controllers");
-console.log(controllers)
+console.log(controllers);
 const router = express.Router();
 
-router.get("/properties", controllers.GetProperties)
+router.get("/properties", controllers.GetProperties);
 
-app.use('/api', router);
+app.use("/api", router);
 
 const port = process.env.PORT;
 app.listen(port, () => {
@@ -52,4 +57,3 @@ app.listen(port, () => {
   );
   console.log(`Listening on port ${port}`);
 });
-

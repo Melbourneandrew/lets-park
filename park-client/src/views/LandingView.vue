@@ -18,6 +18,12 @@
         v-if="!showLoading"
       >
         <Property
+          @click="
+            () => {
+              selectedProperty = property;
+              showBookingModal = true;
+            }
+          "
           :property="property"
           :direction="index % 2 == 0 ? 'LEFT' : 'RIGHT'"
         />
@@ -43,6 +49,11 @@
       <!-- spacer for scrolling at the bottom of the list -->
       <div style="height: 150px"></div>
     </div>
+    <BookingModal
+      v-if="showBookingModal"
+      @close="showBookingModal = false"
+      :property="selectedProperty"
+    ></BookingModal>
   </div>
 </template>
 
@@ -51,10 +62,13 @@ import { ref, computed, watch } from "vue";
 import { searchProperties } from "@/interfaces/PropertyInterface";
 import Property from "@/components/Property.vue";
 import Loader from "@/components/Loader.vue";
+import BookingModal from "../components/BookingModal.vue";
 
 const properties = ref([]);
 const showLoading = ref(false);
 const searchbar = ref("");
+const showBookingModal = ref(false);
+const selectedProperty = ref({});
 var timer;
 watch(searchbar, () => {
   clearTimeout(timer);
@@ -62,7 +76,6 @@ watch(searchbar, () => {
     await fetchProperties(searchbar.value);
   }, 1500);
 });
-
 async function fetchProperties(searchTerm) {
   showLoading.value = true;
   const propertiesRes = await searchProperties(searchTerm);
