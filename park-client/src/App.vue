@@ -11,7 +11,7 @@ import ErrorDisplay from "@/components/Error.vue";
 const store = useStore();
 
 const showErrorMessage = computed(() => store.state.errorMsg);
-
+console.log(":)")
 </script>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap");

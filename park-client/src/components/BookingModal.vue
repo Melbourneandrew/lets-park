@@ -112,11 +112,19 @@
         </div>
         <div class="confirm">
           <button
+            v-if="showCheckoutButton"
             @click="proceedToCheckout"
             class="confirm-btn"
           >
             Check-Out
           </button>
+          <Loader v-if="showLoader"></Loader>
+          <ConfirmIcon
+            style="margin-right: 25px"
+            v-if="showConfirm"
+            :size="45"
+            color="#f93232"
+          ></ConfirmIcon>
         </div>
       </div>
     </div>
@@ -125,16 +133,22 @@
 
 <script setup>
 import { ref, computed, watch } from "vue";
+import { submitBooking } from "../interfaces/BookingInterface";
 import XIcon from "@/components/icons/XIcon.vue";
 import vSelect from "vue-select";
+import Loader from "@/components/Loader.vue";
+import ConfirmIcon from "@/components/icons/ConfirmIcon.vue";
+import { useCookies } from "vue3-cookies";
 import "vue-select/dist/vue-select.css";
 
-//this is needed for the dropdown v-model. very annoying
-// const vNull = "Select parking duration";
 const props = defineProps({
   property: Object,
 });
 const emit = defineEmits(["close"]);
+
+console.log(props.property);
+const { cookies } = useCookies();
+
 const durationPackages = computed(() => {
   let packages = props.property.parkingDurations;
   for (var i = 0; i < packages.length; i++) {
@@ -162,10 +176,27 @@ const subtotal = computed(() => {
   else return selectedPackage.value.price;
 });
 
+const showLoader = ref(false);
+const showConfirm = ref(false);
+const showCheckoutButton = ref(true);
 async function proceedToCheckout() {
   if (validateInputs() != "valid") return;
-
-  console.log("Check out!");
+  showCheckoutButton.value = false;
+  showLoader.value = true;
+  const bookingRes = await submitBooking({
+    property: props.property._id,
+    parkingDuration: selectedPackage.value,
+    unitNumber: unitNumber.value,
+    clientName: clientName.value,
+    clientPhoneNumber: phoneNumber.value,
+    clientEmail: clientEmail.value,
+    licensePlate: licensePlate.value,
+  });
+  showLoader.value = false;
+  showConfirm.value = true;
+  cookies.set("expireTime", bookingRes.data.expiresAt);
+  cookies.set("parkingLocation", bookingRes.data.location);
+  setTimeout(() => emit("close"), 1200);
 }
 function validateInputs() {
   if (selectedPackage.value.price == undefined)
@@ -238,14 +269,14 @@ function validateInputs() {
 .duration {
   margin-top: 15px;
 }
-.v-select >>> .vs__dropdown-toggle {
+.v-select:deep() .vs__dropdown-toggle {
   height: 40px;
   font-size: 20px !important;
 }
-.v-select >>> .vs__search {
+.v-select:deep() .vs__search {
   margin-top: 10px;
 }
-.v-select >>> .vs__search::placeholder {
+.v-select:deep() .vs__search::placeholder {
   font-size: 20px;
   margin-top: 0px;
 }

@@ -20,7 +20,7 @@ mongoose.connect(
   process.env.MONGO_URI,
   { useNewUrlParser: true, useUnifiedTopology: true },
   () => {
-    console.log("Connected to MongoDB");
+    console.log("Connected to MongoDB :)");
   }
 );
 
@@ -31,6 +31,9 @@ var corsOptions = {
     "http://127.0.0.1:5173",
     "http://localhost:5173",
     "http://192.168.10.25:5173",
+    "http://af83-153-33-34-166.ngrok.io",
+    "http://localhost:8080",
+    "172.29.0.1"
   ],
   optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
   credentials: true,
@@ -47,7 +50,7 @@ console.log(controllers);
 const router = express.Router();
 
 router.get("/properties", controllers.GetProperties);
-
+router.post("/new-booking", controllers.NewBooking)
 app.use("/api", router);
 
 const port = process.env.PORT;

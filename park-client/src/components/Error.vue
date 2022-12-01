@@ -19,6 +19,7 @@ const store = useStore();
   transform: translate(-50%, -50%);
   bottom: 10px;
   border-radius: 5px;
+  z-index:3
 }
 .error-text {
   color: white;

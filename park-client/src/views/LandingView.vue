@@ -4,7 +4,16 @@
       <h1 class="title">Let's Park Here</h1>
       <div class="time-widget">
         <div class="time-widget-title">Time Remaining</div>
-        <div class="time-widget-body">00:00</div>
+        <div class="time-widget-time">{{ timeRemaining }}</div>
+        <div
+          v-if="parkingLocation"
+          class="time-widget-location"
+        >
+          <span style="font-weight: bold">Locaiton: </span
+          ><span style="text-decoration: underline">{{
+            parkingLocation
+          }}</span>
+        </div>
       </div>
     </div>
     <div class="location-search">
@@ -63,7 +72,42 @@ import { searchProperties } from "@/interfaces/PropertyInterface";
 import Property from "@/components/Property.vue";
 import Loader from "@/components/Loader.vue";
 import BookingModal from "../components/BookingModal.vue";
+import { useCookies } from "vue3-cookies";
+const { cookies } = useCookies();
 
+const timeRemaining = ref("00:00:00");
+const expireTime = cookies.get("expireTime");
+console.log(expireTime);
+const zeroPad = (num, places) =>
+  String(num).padStart(places, "0");
+function countDown() {
+  let now = new Date();
+  let expire = new Date(expireTime);
+  let diff = (expire.getTime() - now.getTime()) / 1000;
+  let hours = Math.floor(diff / 60 / 60);
+  let minutes = Math.floor((diff / 60) % 60);
+  let seconds = Math.floor(diff % 60);
+  timeRemaining.value = `${zeroPad(hours, 2)}:${zeroPad(
+    minutes,
+    2
+  )}:${zeroPad(seconds, 2)}`;
+  if (hours == 0 && seconds == 0 && minutes == 0) {
+    timeRemaining.value = "00:00:00";
+    return;
+  }
+  setTimeout(countDown, 1000);
+}
+if (expireTime != null) countDown();
+const parkingLocation = ref("");
+const cookieLocation = cookies.get("parkingLocation");
+if (cookieLocation != null)
+  parkingLocation.value = cookieLocation;
+function updateTimeWidget() {
+  countDown();
+  const cookieLocation = cookies.get("parkingLocation");
+  if (cookieLocation != null)
+    parkingLocation.value = cookieLocation;
+}
 const properties = ref([]);
 const showLoading = ref(false);
 const searchbar = ref("");
@@ -121,7 +165,6 @@ fetchProperties("");
   font-size: 55px;
   padding-left: 15px;
   line-height: 110%;
-  flex: 1;
   margin: 0;
 }
 .time-widget {
@@ -131,13 +174,18 @@ fetchProperties("");
   align-items: center;
   flex: 1;
   margin-block: auto;
+  padding: 8px;
+  min-width: 200px;
 }
 .time-widget-title {
   font-size: 18px;
 }
-.time-widget-body {
+.time-widget-time {
   font-weight: 700;
-  font-size: 48px;
+  font-size: 42px;
+}
+.time-widget-location {
+  text-align: center;
 }
 .location-search {
   width: 100%;
