@@ -2,7 +2,9 @@ version: "3.9"
 services:
   client:
     build: ./park-client
+    image: andrewmelb/park-client
     ports:
       - "8080:80"
   api:
     build: ./backend
+    image: andrewmelb/park-api
