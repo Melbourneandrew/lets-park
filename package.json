@@ -1,0 +1,33 @@
+{
+  "name": "lets-park-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsx archive/scripts/build.ts",
+    "test": "tsx --test archive/scripts/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint archive --max-warnings 0",
+    "format": "prettier --write archive/src archive/scripts archive/worker.ts package.json tsconfig.json wrangler.json .prettierrc.json *.mjs .github ARCHIVE.md",
+    "format:check": "prettier --check archive/src archive/scripts archive/worker.ts package.json tsconfig.json wrangler.json .prettierrc.json *.mjs .github ARCHIVE.md",
+    "check": "npm run format:check && npm run typecheck && npm run lint && npm run build && npm test",
+    "effect:source": "bash scripts/effect-source.sh"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "^4.161.0"
+  }
+}

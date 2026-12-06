@@ -19,8 +19,7 @@ A Content Security Policy prohibits browser connections and form submissions.
 
 ## Release
 
-Use Node 22 and Wrangler 4.161.0. Build and run the tests with
-`node archive/scripts/build.mjs` and `node --test archive/scripts/test.mjs`.
+Use Node 22. Run `npm ci` and `npm run check` at the repository root. This verifies strict types, lint, Prettier, all 128 generated pages, and the read-only Worker contract. The Worker uses Effect for asset failures. The archive builder validates data with Effect Schema. The browser search remains a standalone script. To consult the matching upstream source, run `npm run effect:source`.
 Run `wrangler deploy --env staging` to publish the separate workers.dev archive.
 Verify local search, empty results, clearing, detail navigation, assets, response
 headers and the retired API before merging. Deploy the clean verified main

@@ -1,6 +1,23 @@
 {
- "name":"lets-park-archive","main":"archive/worker.mjs","compatibility_date":"2026-11-01",
- "workers_dev":false,"preview_urls":false,"routes":[{"pattern":"lph.melbourneandrew.com","custom_domain":true}],
- "assets":{"directory":"archive/dist","binding":"ASSETS","run_worker_first":true,"not_found_handling":"404-page","html_handling":"force-trailing-slash"},
- "env":{"staging":{"name":"lets-park-archive-staging","workers_dev":true,"preview_urls":false,"routes":[]}}
+  "name": "lets-park-archive",
+  "main": "archive/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "lph.melbourneandrew.com", "custom_domain": true }],
+  "assets": {
+    "directory": "archive/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  },
+  "env": {
+    "staging": {
+      "name": "lets-park-archive-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": []
+    }
+  }
 }
