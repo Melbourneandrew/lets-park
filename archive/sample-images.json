@@ -1,0 +1,32 @@
+[
+  {
+    "file": "sample-1.jpg",
+    "sha256": "cae043c2c7e3c5cf3a5161ad5e00fccb0b66dc41ba79308a58d98ecfcde6805c",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/c1a5b08a-ee15-49f1-18a8-cd03f388ab00/public"
+  },
+  {
+    "file": "sample-2.jpg",
+    "sha256": "071a64bb53437706ac9e576dac085d5342a53072d68a06d13afaff86b8b700e3",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/e4a37969-8d82-4301-ca65-f5f396ad1000/public"
+  },
+  {
+    "file": "sample-3.jpg",
+    "sha256": "e444196f33fa3991a96965c9269d089335a66f23456d188230bd9dc872c99bae",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/dd6865f5-5705-43e5-f7c8-7cece53ded00/public"
+  },
+  {
+    "file": "sample-4.jpg",
+    "sha256": "91529926815438d8981757cdac9bb89ded06a01fe935aa13f6652d76452ffaba",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/9f2dcc48-67d8-4b91-63f6-429142430600/public"
+  },
+  {
+    "file": "sample-5.jpg",
+    "sha256": "30755027cd793a9143da7489c68b338fa22e1d3e341c986d480c87fc8e6127c6",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/4253f922-6814-4cef-553a-457450e65500/public"
+  },
+  {
+    "file": "sample-6.jpg",
+    "sha256": "ec7d00e6f0b4c211cdaf25570021fe3184dd3212a36e634539a3d69e61bba774",
+    "source": "https://imagedelivery.net/tQa_QONPmkASFny9ZSDT4A/84025222-3c37-4a77-8c42-3068e6e60200/public"
+  }
+]
