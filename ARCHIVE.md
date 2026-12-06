@@ -4,8 +4,9 @@ The canonical archive is https://lph.melbourneandrew.com. It contains 128 demo
 property names from the December 2022 repository. Six sample images were saved
 from URLs in the original seed script. File hashes and source URLs are recorded
 in `archive/sample-images.json`. The original script assigned photos randomly and
-gave properties the same example address and price. The archive shows photographs
-in a separate gallery and omits fictitious prices, addresses and availability.
+gave properties the same example address and price. The archive preserves the original per-listing photo assignments, the ten original
+location-pin placeholders, and the shared demo address. It reuses the Vue client
+styles with locally hosted Montserrat. Prices and availability are omitted.
 It includes no bookings, user records, credentials or exports of the old MongoDB.
 
 The original frontend and backend remain in their original directories for
