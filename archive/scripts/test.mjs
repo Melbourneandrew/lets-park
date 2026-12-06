@@ -12,6 +12,7 @@ test('all write methods and API reads are fenced before asset dispatch',async()=
  }
  for(const path of ['/api','/api/properties','/API/new-booking'])for(const m of ['GET','HEAD'])assert.equal((await call(path,m,assets)).status,410);
  assert.equal(reads,0);
+ const html=await call('/','GET',{fetch:()=>new Response('demo',{headers:{'content-type':'text/html; charset=UTF-8'}})});assert.match(html.headers.get('Cache-Control'),/no-transform/);
  const response=await call('/','GET',assets);assert.equal(reads,1);assert.match(response.headers.get('Content-Security-Policy'),/connect-src 'none'/);
 });
 test('128 complete detail pages are linked and assets have no third-party dependencies',async()=>{

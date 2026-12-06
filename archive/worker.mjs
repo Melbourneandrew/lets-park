@@ -10,6 +10,8 @@ export default {async fetch(req,env){
  else if(/^\/api(?:\/|$)/i.test(url.pathname)) response=new Response(req.method==='HEAD'?null:'The live parking API has been retired.',{status:410});
  else response=await env.ASSETS.fetch(req);
  const out=new Response(response.body,response);
+ // Preserve the archived HTML on proxied custom domains, including zones with automatic analytics.
+ if(out.headers.get('content-type')?.startsWith('text/html')) out.headers.set('Cache-Control','public, max-age=0, must-revalidate, no-transform');
  for(const [k,v] of Object.entries(headers))out.headers.set(k,v);
  return out;
 }};
